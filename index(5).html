@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>九型人格 · The Enneagram of Personality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a1a;
+  --paper: #f4f0e8;
+  --paper-dark: #ebe5d6;
+  --accent: #b8412c;
+  --accent-deep: #7a2418;
+  --gold: #b8893a;
+  --sage: #5a6f5a;
+  --slate: #3a4555;
+  --muted: #756f63;
+  --line: rgba(26,26,26,0.12);
+  --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06);
+  --shadow-deep: 0 4px 12px rgba(0,0,0,0.08), 0 24px 48px rgba(0,0,0,0.12);
+  --serif: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  --hanzi: 'Noto Serif SC', serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: var(–hanzi);
+background: var(–paper);
+color: var(–ink);
+line-height: 1.6;
+overflow-x: hidden;
+background-image:
+radial-gradient(circle at 20% 30%, rgba(184,65,44,0.025) 0%, transparent 40%),
+radial-gradient(circle at 80% 70%, rgba(184,137,58,0.025) 0%, transparent 40%);
+}
+
+/* 纸纹理 */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+pointer-events: none;
+background-image:
+repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.008) 2px, rgba(0,0,0,0.008) 3px),
+repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.008) 2px, rgba(0,0,0,0.008) 3px);
+z-index: 1;
+}
+
+.container {
+max-width: 1280px;
+margin: 0 auto;
+padding: 0 32px;
+position: relative;
+z-index: 2;
+}
+
+/* === 顶栏 === */
+.topbar {
+border-bottom: 1px solid var(–line);
+padding: 14px 0;
+background: rgba(244,240,232,0.85);
+backdrop-filter: blur(8px);
+position: sticky;
+top: 0;
+z-index: 100;
+}
+.topbar-inner {
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-family: var(–mono);
+font-size: 11px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(–muted);
+}
+.topbar-left { display: flex; gap: 24px; align-items: center; }
+.topbar-right { display: flex; gap: 20px; align-items: center; }
+.topbar a {
+color: var(–muted);
+text-decoration: none;
+transition: color 0.2s;
+cursor: pointer;
+}
+.topbar a:hover { color: var(–accent); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(–accent); display: inline-block; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+/* === 主刊头 === */
+.masthead {
+padding: 80px 0 40px;
+border-bottom: 3px double var(–ink);
+text-align: center;
+position: relative;
+}
+.masthead-meta {
+font-family: var(–mono);
+font-size: 10px;
+letter-spacing: 0.25em;
+color: var(–muted);
+margin-bottom: 18px;
+display: flex;
+justify-content: center;
+gap: 40px;
+}
+.masthead-meta span { position: relative; }
+.masthead-meta span:not(:last-child)::after {
+content: ‘✦’;
+position: absolute;
+right: -22px;
+top: 50%;
+transform: translateY(-50%);
+font-size: 8px;
+color: var(–gold);
+}
+
+.title-cn {
+font-family: var(–hanzi);
+font-weight: 900;
+font-size: clamp(48px, 8vw, 96px);
+letter-spacing: 0.15em;
+line-height: 1;
+margin: 0;
+color: var(–ink);
+position: relative;
+display: inline-block;
+}
+.title-cn::before, .title-cn::after {
+content: ‘’;
+position: absolute;
+top: 50%;
+width: 60px;
+height: 1px;
+background: var(–ink);
+}
+.title-cn::before { left: -90px; }
+.title-cn::after { right: -90px; }
+
+.title-en {
+font-family: var(–serif);
+font-style: italic;
+font-weight: 400;
+font-size: clamp(20px, 2.4vw, 28px);
+color: var(–muted);
+margin-top: 14px;
+letter-spacing: 0.04em;
+}
+
+.masthead-tag {
+margin-top: 28px;
+font-family: var(–mono);
+font-size: 11px;
+letter-spacing: 0.2em;
+color: var(–accent);
+text-transform: uppercase;
+}
+
+/* === 介绍区 === */
+.intro {
+display: grid;
+grid-template-columns: 1fr 2fr;
+gap: 60px;
+padding: 60px 0;
+border-bottom: 1px solid var(–line);
+align-items: start;
+}
+.intro-label {
+font-family: var(–mono);
+font-size: 11px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–accent);
+border-top: 2px solid var(–ink);
+padding-top: 14px;
+position: relative;
+}
+.intro-label::after {
+content: ‘01’;
+position: absolute;
+right: 0;
+top: 14px;
+font-weight: 600;
+}
+.intro-text {
+font-family: var(–serif);
+font-size: 22px;
+line-height: 1.65;
+color: var(–ink);
+font-weight: 400;
+}
+.intro-text strong {
+font-weight: 600;
+background: linear-gradient(180deg, transparent 65%, rgba(184,137,58,0.3) 65%);
+padding: 0 2px;
+}
+.intro-text .dropcap {
+float: left;
+font-family: var(–serif);
+font-size: 78px;
+line-height: 0.85;
+font-weight: 600;
+color: var(–accent);
+margin: 8px 12px 0 0;
+font-style: italic;
+}
+
+/* === 关联工具区 === */
+.related-tools {
+padding: 50px 0;
+border-bottom: 1px solid var(–line);
+}
+.section-head {
+display: flex;
+justify-content: space-between;
+align-items: baseline;
+margin-bottom: 32px;
+padding-bottom: 14px;
+border-bottom: 2px solid var(–ink);
+}
+.section-head-cn {
+font-family: var(–hanzi);
+font-size: 28px;
+font-weight: 700;
+letter-spacing: 0.08em;
+}
+.section-head-en {
+font-family: var(–serif);
+font-style: italic;
+color: var(–muted);
+font-size: 16px;
+}
+.tool-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 24px;
+}
+.tool-card {
+border: 1px solid var(–line);
+padding: 28px;
+background: rgba(255,255,255,0.4);
+position: relative;
+transition: all 0.3s;
+}
+.tool-card:hover {
+background: rgba(255,255,255,0.7);
+transform: translateY(-2px);
+box-shadow: var(–shadow);
+}
+.tool-card-tag {
+font-family: var(–mono);
+font-size: 10px;
+letter-spacing: 0.2em;
+color: var(–accent);
+text-transform: uppercase;
+margin-bottom: 12px;
+}
+.tool-card-title {
+font-family: var(–serif);
+font-size: 32px;
+font-weight: 600;
+margin-bottom: 4px;
+letter-spacing: -0.01em;
+}
+.tool-card-cn {
+font-family: var(–hanzi);
+font-size: 14px;
+color: var(–muted);
+margin-bottom: 16px;
+letter-spacing: 0.1em;
+}
+.tool-card-desc {
+font-size: 14px;
+line-height: 1.7;
+color: var(–ink);
+}
+.tool-card-vs {
+margin-top: 14px;
+padding-top: 14px;
+border-top: 1px dashed var(–line);
+font-size: 12px;
+font-style: italic;
+color: var(–muted);
+}
+
+/* === 题量选择区 === */
+.test-config {
+padding: 60px 0;
+border-bottom: 1px solid var(–line);
+}
+.config-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+}
+.config-card {
+border: 1px solid var(–line);
+padding: 36px 28px;
+cursor: pointer;
+position: relative;
+transition: all 0.3s;
+background: rgba(255,255,255,0.3);
+text-align: center;
+}
+.config-card:hover {
+border-color: var(–ink);
+background: #fff;
+box-shadow: var(–shadow);
+}
+.config-card.selected {
+background: var(–ink);
+color: var(–paper);
+border-color: var(–ink);
+}
+.config-card.selected .config-num,
+.config-card.selected .config-cn,
+.config-card.selected .config-en {
+color: var(–paper);
+}
+.config-num {
+font-family: var(–serif);
+font-size: 72px;
+font-weight: 600;
+font-style: italic;
+line-height: 1;
+color: var(–accent);
+transition: color 0.3s;
+}
+.config-cn {
+font-family: var(–hanzi);
+font-size: 18px;
+font-weight: 500;
+letter-spacing: 0.15em;
+margin: 12px 0 4px;
+}
+.config-en {
+font-family: var(–mono);
+font-size: 11px;
+letter-spacing: 0.18em;
+color: var(–muted);
+text-transform: uppercase;
+}
+.config-time {
+margin-top: 16px;
+padding-top: 16px;
+border-top: 1px solid currentColor;
+opacity: 0.7;
+font-size: 12px;
+font-family: var(–mono);
+letter-spacing: 0.1em;
+}
+.config-card.selected .config-time { border-color: rgba(244,240,232,0.3); }
+
+.test-name-input {
+margin-top: 32px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+.test-name-input label {
+font-family: var(–mono);
+font-size: 11px;
+letter-spacing: 0.2em;
+color: var(–muted);
+text-transform: uppercase;
+}
+.test-name-input input {
+border: none;
+border-bottom: 1px solid var(–ink);
+background: transparent;
+padding: 12px 0;
+font-family: var(–serif);
+font-size: 22px;
+color: var(–ink);
+outline: none;
+font-style: italic;
+}
+.test-name-input input:focus {
+border-bottom-color: var(–accent);
+}
+
+.start-btn {
+margin-top: 32px;
+width: 100%;
+padding: 22px;
+background: var(–ink);
+color: var(–paper);
+border: none;
+font-family: var(–hanzi);
+font-size: 18px;
+font-weight: 500;
+letter-spacing: 0.3em;
+cursor: pointer;
+transition: all 0.3s;
+position: relative;
+overflow: hidden;
+}
+.start-btn::before {
+content: ‘’;
+position: absolute;
+top: 0; left: -100%;
+width: 100%; height: 100%;
+background: var(–accent);
+transition: left 0.4s ease;
+z-index: 0;
+}
+.start-btn:hover::before { left: 0; }
+.start-btn span { position: relative; z-index: 1; }
+.start-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.start-btn:disabled::before { display: none; }
+
+/* === 测试进行界面 === */
+.test-screen {
+display: none;
+padding: 40px 0 80px;
+min-height: 100vh;
+}
+.test-screen.active { display: block; }
+.test-progress {
+margin-bottom: 40px;
+}
+.progress-meta {
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-family: var(–mono);
+font-size: 11px;
+letter-spacing: 0.15em;
+color: var(–muted);
+margin-bottom: 12px;
+}
+.progress-bar {
+height: 2px;
+background: var(–line);
+position: relative;
+overflow: hidden;
+}
+.progress-fill {
+position: absolute;
+height: 100%;
+background: linear-gradient(90deg, var(–accent), var(–gold));
+width: 0%;
+transition: width 0.4s ease;
+}
+.progress-fill::after {
+content: ‘’;
+position: absolute;
+right: -1px;
+top: -3px;
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: var(–accent);
+box-shadow: 0 0 12px var(–accent);
+}
+
+.question-card {
+background: rgba(255,255,255,0.5);
+border: 1px solid var(–line);
+padding: 56px 48px;
+position: relative;
+margin-bottom: 32px;
+}
+.question-card::before {
+content: ‘’;
+position: absolute;
+top: 16px; left: 16px;
+right: 16px; bottom: 16px;
+border: 1px solid var(–line);
+pointer-events: none;
+}
+.q-number {
+font-family: var(–serif);
+font-style: italic;
+font-size: 14px;
+color: var(–accent);
+letter-spacing: 0.2em;
+margin-bottom: 16px;
+}
+.q-text {
+font-family: var(–serif);
+font-size: 30px;
+line-height: 1.5;
+font-weight: 500;
+margin-bottom: 8px;
+color: var(–ink);
+}
+.q-text-cn {
+font-family: var(–hanzi);
+font-size: 22px;
+line-height: 1.6;
+font-weight: 400;
+color: var(–ink);
+margin-bottom: 36px;
+letter-spacing: 0.04em;
+}
+
+.scale-options {
+display: grid;
+grid-template-columns: repeat(5, 1fr);
+gap: 12px;
+}
+.scale-opt {
+border: 1px solid var(–line);
+padding: 18px 12px;
+text-align: center;
+cursor: pointer;
+background: rgba(255,255,255,0.5);
+transition: all 0.2s;
+position: relative;
+}
+.scale-opt:hover {
+border-color: var(–ink);
+transform: translateY(-2px);
+}
+.scale-opt.selected {
+background: var(–ink);
+color: var(–paper);
+border-color: var(–ink);
+}
+.scale-num {
+font-family: var(–serif);
+font-style: italic;
+font-size: 28px;
+font-weight: 600;
+display: block;
+}
+.scale-label {
+font-family: var(–mono);
+font-size: 9px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(–muted);
+margin-top: 4px;
+}
+.scale-opt.selected .scale-label { color: rgba(244,240,232,0.7); }
+
+.test-controls {
+display: flex;
+justify-content: space-between;
+gap: 16px;
+}
+.ctrl-btn {
+padding: 14px 32px;
+background: transparent;
+border: 1px solid var(–ink);
+font-family: var(–hanzi);
+font-size: 14px;
+letter-spacing: 0.25em;
+cursor: pointer;
+transition: all 0.2s;
+}
+.ctrl-btn:hover { background: var(–ink); color: var(–paper); }
+.ctrl-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.ctrl-btn.primary { background: var(–accent); color: var(–paper); border-color: var(–accent); }
+.ctrl-btn.primary:hover { background: var(–accent-deep); border-color: var(–accent-deep); }
+
+/* === 结果页 === */
+.result-screen {
+display: none;
+padding: 60px 0 80px;
+}
+.result-screen.active { display: block; }
+
+.result-hero {
+text-align: center;
+padding: 60px 0;
+border-top: 3px double var(–ink);
+border-bottom: 3px double var(–ink);
+margin-bottom: 60px;
+position: relative;
+}
+.result-meta {
+font-family: var(–mono);
+font-size: 10px;
+letter-spacing: 0.3em;
+color: var(–muted);
+margin-bottom: 24px;
+}
+.result-type-num {
+font-family: var(–serif);
+font-size: clamp(120px, 18vw, 220px);
+font-weight: 600;
+font-style: italic;
+line-height: 0.9;
+color: var(–accent);
+letter-spacing: -0.02em;
+position: relative;
+display: inline-block;
+}
+.result-type-num::after {
+content: ‘型’;
+position: absolute;
+right: -50px;
+bottom: 30px;
+font-family: var(–hanzi);
+font-size: 32px;
+font-style: normal;
+font-weight: 400;
+color: var(–muted);
+}
+.result-type-name {
+font-family: var(–hanzi);
+font-size: clamp(32px, 5vw, 56px);
+font-weight: 700;
+letter-spacing: 0.1em;
+margin: 16px 0 8px;
+}
+.result-type-en {
+font-family: var(–serif);
+font-style: italic;
+font-size: 24px;
+color: var(–muted);
+}
+
+.result-quote {
+margin: 40px auto;
+max-width: 600px;
+font-family: var(–serif);
+font-style: italic;
+font-size: 22px;
+line-height: 1.6;
+color: var(–slate);
+position: relative;
+padding: 20px 0;
+}
+.result-quote::before {
+content: ‘”’;
+position: absolute;
+top: -20px;
+left: 50%;
+transform: translateX(-50%);
+font-size: 80px;
+color: var(–gold);
+font-family: var(–serif);
+line-height: 1;
+}
+
+/* === 结果详情区 === */
+.result-grid {
+display: grid;
+grid-template-columns: 2fr 1fr;
+gap: 60px;
+}
+.result-main h3 {
+font-family: var(–hanzi);
+font-size: 22px;
+font-weight: 700;
+letter-spacing: 0.1em;
+margin: 32px 0 16px;
+padding-bottom: 8px;
+border-bottom: 1px solid var(–ink);
+position: relative;
+}
+.result-main h3::before {
+content: ‘’;
+position: absolute;
+left: 0;
+bottom: -1px;
+width: 60px;
+height: 3px;
+background: var(–accent);
+}
+.result-main p {
+font-family: var(–serif);
+font-size: 18px;
+line-height: 1.75;
+margin-bottom: 16px;
+color: var(–ink);
+}
+.result-main p.lead {
+font-size: 21px;
+font-style: italic;
+}
+
+.trait-list {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+margin: 16px 0;
+}
+.trait {
+padding: 12px 16px;
+background: rgba(184,137,58,0.08);
+border-left: 3px solid var(–gold);
+font-size: 15px;
+}
+.trait.shadow {
+background: rgba(184,65,44,0.06);
+border-left-color: var(–accent);
+}
+
+.result-aside {
+position: sticky;
+top: 80px;
+align-self: start;
+}
+.aside-card {
+background: rgba(255,255,255,0.5);
+border: 1px solid var(–line);
+padding: 28px;
+margin-bottom: 20px;
+}
+.aside-card h4 {
+font-family: var(–mono);
+font-size: 11px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–accent);
+margin-bottom: 16px;
+padding-bottom: 8px;
+border-bottom: 1px solid var(–line);
+}
+.score-row {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 10px;
+font-family: var(–mono);
+font-size: 12px;
+}
+.score-row .stype {
+width: 50px;
+font-weight: 600;
+}
+.score-row .sbar {
+flex: 1;
+height: 6px;
+background: var(–line);
+position: relative;
+}
+.score-row .sfill {
+position: absolute;
+height: 100%;
+background: var(–slate);
+transition: width 0.6s ease;
+}
+.score-row.top .sfill { background: var(–accent); }
+.score-row .sval {
+width: 30px;
+text-align: right;
+color: var(–muted);
+}
+
+.cross-tag {
+display: inline-block;
+padding: 4px 10px;
+margin: 4px 4px 4px 0;
+background: var(–ink);
+color: var(–paper);
+font-family: var(–mono);
+font-size: 11px;
+letter-spacing: 0.1em;
+}
+.cross-tag.alt { background: var(–accent); }
+.cross-tag.alt2 { background: var(–sage); }
+
+.result-actions {
+margin-top: 50px;
+display: flex;
+gap: 16px;
+justify-content: center;
+flex-wrap: wrap;
+}
+
+/* === 管理员区 === */
+.admin-modal {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(26,26,26,0.85);
+z-index: 1000;
+backdrop-filter: blur(6px);
+align-items: center;
+justify-content: center;
+}
+.admin-modal.active { display: flex; }
+.admin-box {
+background: var(–paper);
+border: 1px solid var(–ink);
+padding: 48px;
+max-width: 1100px;
+width: 92%;
+max-height: 88vh;
+overflow-y: auto;
+position: relative;
+box-shadow: var(–shadow-deep);
+}
+.admin-close {
+position: absolute;
+top: 20px; right: 20px;
+background: transparent;
+border: 1px solid var(–ink);
+width: 36px; height: 36px;
+cursor: pointer;
+font-size: 18px;
+font-family: var(–mono);
+}
+.admin-close:hover { background: var(–ink); color: var(–paper); }
+
+.admin-login h2 {
+font-family: var(–hanzi);
+font-size: 32px;
+font-weight: 700;
+letter-spacing: 0.15em;
+margin-bottom: 8px;
+}
+.admin-login .sub {
+font-family: var(–serif);
+font-style: italic;
+color: var(–muted);
+margin-bottom: 32px;
+}
+.admin-pwd-input {
+width: 100%;
+border: none;
+border-bottom: 2px solid var(–ink);
+background: transparent;
+padding: 14px 0;
+font-family: var(–mono);
+font-size: 18px;
+letter-spacing: 0.2em;
+outline: none;
+}
+.admin-pwd-input:focus { border-bottom-color: var(–accent); }
+.admin-error {
+color: var(–accent);
+font-family: var(–mono);
+font-size: 12px;
+margin-top: 12px;
+letter-spacing: 0.1em;
+display: none;
+}
+.admin-error.show { display: block; }
+
+.admin-panel { display: none; }
+.admin-panel.active { display: block; }
+.admin-header {
+display: flex;
+justify-content: space-between;
+align-items: baseline;
+margin-bottom: 24px;
+padding-bottom: 16px;
+border-bottom: 2px solid var(–ink);
+}
+.admin-header h2 {
+font-family: var(–hanzi);
+font-size: 28px;
+font-weight: 700;
+letter-spacing: 0.1em;
+}
+.admin-stats {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 16px;
+margin-bottom: 28px;
+}
+.stat-card {
+border: 1px solid var(–line);
+padding: 18px;
+background: rgba(255,255,255,0.5);
+}
+.stat-num {
+font-family: var(–serif);
+font-style: italic;
+font-size: 36px;
+font-weight: 600;
+color: var(–accent);
+line-height: 1;
+}
+.stat-label {
+font-family: var(–mono);
+font-size: 10px;
+letter-spacing: 0.2em;
+color: var(–muted);
+text-transform: uppercase;
+margin-top: 6px;
+}
+
+.records-table {
+width: 100%;
+border-collapse: collapse;
+font-size: 13px;
+margin-bottom: 24px;
+}
+.records-table thead {
+background: var(–ink);
+color: var(–paper);
+}
+.records-table th, .records-table td {
+padding: 12px 14px;
+text-align: left;
+border-bottom: 1px solid var(–line);
+font-family: var(–mono);
+font-size: 12px;
+}
+.records-table th {
+font-size: 10px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+}
+.records-table tbody tr:hover {
+background: rgba(184,137,58,0.06);
+}
+.records-table tbody tr {
+cursor: pointer;
+}
+.empty-state {
+text-align: center;
+padding: 60px 20px;
+color: var(–muted);
+font-style: italic;
+font-family: var(–serif);
+font-size: 18px;
+}
+
+.admin-actions {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 24px;
+}
+.admin-btn {
+padding: 10px 22px;
+font-family: var(–mono);
+font-size: 11px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+border: 1px solid var(–ink);
+background: transparent;
+cursor: pointer;
+transition: all 0.2s;
+}
+.admin-btn:hover { background: var(–ink); color: var(–paper); }
+.admin-btn.danger { border-color: var(–accent); color: var(–accent); }
+.admin-btn.danger:hover { background: var(–accent); color: var(–paper); }
+.admin-btn.primary { background: var(–ink); color: var(–paper); }
+.admin-btn.primary:hover { background: var(–accent); border-color: var(–accent); }
+
+/* === 页脚 === */
+.footer {
+border-top: 3px double var(–ink);
+padding: 40px 0;
+text-align: center;
+font-family: var(–mono);
+font-size: 11px;
+letter-spacing: 0.15em;
+color: var(–muted);
+margin-top: 60px;
+}
+.footer span { color: var(–accent); }
+
+/* === 视图切换 === */
+.view { display: none; }
+.view.active { display: block; }
+
+/* === 响应式 === */
+@media (max-width: 900px) {
+.intro { grid-template-columns: 1fr; gap: 24px; }
+.tool-grid { grid-template-columns: 1fr; }
+.config-grid { grid-template-columns: 1fr; }
+.result-grid { grid-template-columns: 1fr; }
+.scale-options { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.scale-opt { padding: 12px 4px; }
+.scale-num { font-size: 22px; }
+.question-card { padding: 32px 20px; }
+.q-text { font-size: 22px; }
+.q-text-cn { font-size: 17px; }
+.admin-stats { grid-template-columns: repeat(2, 1fr); }
+.title-cn::before, .title-cn::after { display: none; }
+.records-table { font-size: 11px; }
+.records-table th, .records-table td { padding: 8px; }
+}
+
+/* 动画 */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.5s ease forwards; }
+
+.detail-modal {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(26,26,26,0.85);
+z-index: 1100;
+backdrop-filter: blur(6px);
+align-items: center;
+justify-content: center;
+}
+.detail-modal.active { display: flex; }
+.detail-box {
+background: var(–paper);
+border: 1px solid var(–ink);
+padding: 36px;
+max-width: 700px;
+width: 92%;
+max-height: 88vh;
+overflow-y: auto;
+position: relative;
+}
+.detail-row {
+display: grid;
+grid-template-columns: 120px 1fr;
+gap: 16px;
+padding: 10px 0;
+border-bottom: 1px solid var(–line);
+font-size: 14px;
+}
+.detail-row strong {
+font-family: var(–mono);
+font-size: 11px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–muted);
+}
+</style>
+
+</head>
+<body>
+
+<!-- 顶栏 -->
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-left">
+      <span><span class="dot"></span> ESTABLISHED 2026</span>
+      <span>VOL. IX · NO. 09</span>
+    </div>
+    <div class="topbar-right">
+      <a onclick="goHome()">首页 / Home</a>
+      <a onclick="openAdmin()">管理后台 / Admin</a>
+    </div>
+  </div>
+</div>
+
+<!-- 主页面 -->
+
+<div class="view active" id="home-view">
+<div class="container">
+
+  <!-- 刊头 -->
+
+  <header class="masthead">
+    <div class="masthead-meta">
+      <span>THE ENNEAGRAM JOURNAL</span>
+      <span>九型人格图志</span>
+      <span>EDITION α</span>
+    </div>
+    <h1 class="title-cn">九型人格</h1>
+    <div class="title-en">The Enneagram of Personality</div>
+    <div class="masthead-tag">— A Cartography of the Inner Self · 内在自我之地图 —</div>
+  </header>
+
+  <!-- 介绍 -->
+
+  <section class="intro">
+    <div class="intro-label">导言 · INTRODUCTION</div>
+    <div class="intro-text">
+      <p><span class="dropcap">九</span>型人格 (Enneagram) 起源于古老的智慧传统, 后经现代心理学家 <strong>Don Riso</strong> 与 <strong>Russ Hudson</strong> 系统化, 是一套将人类性格划分为<strong>九种核心类型</strong>的人格地图。它不止描述"你是谁", 更解释了你的<strong>核心动机、恐惧与渴望</strong>—— 这是 MBTI 与 SBTI 等工具难以触及的深层结构。</p>
+    </div>
+  </section>
+
+  <!-- 关联工具区 -->
+
+  <section class="related-tools">
+    <div class="section-head">
+      <div class="section-head-cn">三大人格工具 / 谱系对照</div>
+      <div class="section-head-en">A Comparative Atlas</div>
+    </div>
+    <div class="tool-grid">
+      <div class="tool-card">
+        <div class="tool-card-tag">★ Personality Type Indicator</div>
+        <div class="tool-card-title">MBTI</div>
+        <div class="tool-card-cn">迈尔斯—布里格斯类型指标</div>
+        <div class="tool-card-desc">基于荣格 (Jung) 心理类型理论的 16 型人格框架, 关注信息加工与决策<strong style="font-style:italic">偏好</strong> (E/I, S/N, T/F, J/P)。</div>
+        <div class="tool-card-vs">→ 测"你怎么思考"</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-card-tag">✦ Strength-Based Type Indicator</div>
+        <div class="tool-card-title">SBTI</div>
+        <div class="tool-card-cn">优势型人格指标</div>
+        <div class="tool-card-desc">近年兴起的优势导向型测评 (强调天赋、动机、成长路径), 在求职与团队建设中尤为热门, 是 MBTI 的「行动派」补充。</div>
+        <div class="tool-card-vs">→ 测"你擅长什么"</div>
+      </div>
+      <div class="tool-card" style="background: rgba(184,65,44,0.05); border-color: var(--accent);">
+        <div class="tool-card-tag" style="color: var(--accent-deep);">⬢ Enneagram of Personality</div>
+        <div class="tool-card-title">九型 / 9</div>
+        <div class="tool-card-cn">九型人格 (本测试)</div>
+        <div class="tool-card-desc">深入<strong>核心动机层</strong> —— 比 MBTI 多一维 "动力" (Motivation), 比 SBTI 多一维 "阴影" (Shadow)。三者结合可勾勒最完整人格画像。</div>
+        <div class="tool-card-vs">→ 测"你为何如此"</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 题量配置 -->
+
+  <section class="test-config">
+    <div class="section-head">
+      <div class="section-head-cn">选择题量 / 开始测试</div>
+      <div class="section-head-en">Choose Your Path</div>
+    </div>
+    <div class="config-grid">
+      <div class="config-card" data-mode="quick" onclick="selectMode('quick')">
+        <div class="config-num">27</div>
+        <div class="config-cn">速测版</div>
+        <div class="config-en">Quick Glimpse</div>
+        <div class="config-time">≈ 5 min · 概览主型</div>
+      </div>
+      <div class="config-card selected" data-mode="standard" onclick="selectMode('standard')">
+        <div class="config-num">54</div>
+        <div class="config-cn">标准版</div>
+        <div class="config-en">Standard Edition</div>
+        <div class="config-time">≈ 10 min · 推荐</div>
+      </div>
+      <div class="config-card" data-mode="full" onclick="selectMode('full')">
+        <div class="config-num">108</div>
+        <div class="config-cn">完整版</div>
+        <div class="config-en">Full Cartography</div>
+        <div class="config-time">≈ 20 min · 含侧翼分析</div>
+      </div>
+    </div>
+
+```
+<div class="test-name-input">
+  <label>署名 / Your Name (用于历史记录)</label>
+  <input type="text" id="user-name" placeholder="请输入姓名或昵称…" maxlength="40">
+</div>
+
+<button class="start-btn" onclick="startTest()">
+  <span>开始测试 · BEGIN ↓</span>
+</button>
+```
+
+  </section>
+
+  <div class="footer">
+    <span>九型人格 ENNEAGRAM</span> · 内在自我之地图 · A CARTOGRAPHY OF THE INNER SELF · © 2026
+  </div>
+</div>
+</div>
+
+<!-- 测试进行 -->
+
+<div class="view" id="test-view">
+  <div class="container">
+    <div class="test-screen active">
+      <div class="test-progress">
+        <div class="progress-meta">
+          <span id="progress-text">QUESTION 01 / 54</span>
+          <span id="progress-pct">2%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+```
+  <div class="question-card fade-up" id="question-card">
+    <div class="q-number" id="q-number">N° 01</div>
+    <div class="q-text" id="q-text"></div>
+    <div class="q-text-cn" id="q-text-cn"></div>
+    <div class="scale-options" id="scale-options">
+      <div class="scale-opt" onclick="selectScale(1)"><span class="scale-num">1</span><div class="scale-label">极不同意</div></div>
+      <div class="scale-opt" onclick="selectScale(2)"><span class="scale-num">2</span><div class="scale-label">不同意</div></div>
+      <div class="scale-opt" onclick="selectScale(3)"><span class="scale-num">3</span><div class="scale-label">中立</div></div>
+      <div class="scale-opt" onclick="selectScale(4)"><span class="scale-num">4</span><div class="scale-label">同意</div></div>
+      <div class="scale-opt" onclick="selectScale(5)"><span class="scale-num">5</span><div class="scale-label">极同意</div></div>
+    </div>
+  </div>
+
+  <div class="test-controls">
+    <button class="ctrl-btn" id="prev-btn" onclick="prevQuestion()">← 上一题</button>
+    <button class="ctrl-btn primary" id="next-btn" onclick="nextQuestion()">下一题 →</button>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- 结果 -->
+
+<div class="view" id="result-view">
+  <div class="container">
+    <div class="result-screen active" id="result-screen"></div>
+  </div>
+</div>
+
+<!-- 管理员模态 -->
+
+<div class="admin-modal" id="admin-modal">
+  <div class="admin-box">
+    <button class="admin-close" onclick="closeAdmin()">✕</button>
+
+```
+<div class="admin-login active" id="admin-login">
+  <h2>管理后台 · ADMIN</h2>
+  <div class="sub">Restricted access · 仅授权管理员可见历史记录</div>
+  <input type="password" id="admin-pwd" class="admin-pwd-input" placeholder="ENTER PASSWORD" autofocus>
+  <div class="admin-error" id="admin-error">✕ 密码错误 · Incorrect password</div>
+  <button class="admin-btn primary" style="margin-top: 24px;" onclick="loginAdmin()">登录 / LOGIN</button>
+</div>
+
+<div class="admin-panel" id="admin-panel">
+  <div class="admin-header">
+    <h2>测试记录管理 · Records</h2>
+    <button class="admin-btn" onclick="logoutAdmin()">退出 / LOGOUT</button>
+  </div>
+
+  <div class="admin-stats" id="admin-stats"></div>
+
+  <div class="admin-actions">
+    <button class="admin-btn primary" onclick="exportCSV()">⬇ 导出 CSV</button>
+    <button class="admin-btn primary" onclick="exportJSON()">⬇ 导出 JSON</button>
+    <button class="admin-btn danger" onclick="clearRecords()">✕ 清空所有记录</button>
+  </div>
+
+  <div id="records-container"></div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- 详情模态 -->
+
+<div class="detail-modal" id="detail-modal">
+  <div class="detail-box">
+    <button class="admin-close" onclick="closeDetail()">✕</button>
+    <h3 style="font-family: var(--hanzi); font-size: 24px; margin-bottom: 8px; letter-spacing: 0.1em;">记录详情 · Record Detail</h3>
+    <p style="font-family: var(--serif); font-style: italic; color: var(--muted); margin-bottom: 20px;">完整测试快照</p>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<script>
+// ============================================
+// 题库 · 共 108 题 (覆盖九型每型 12 题)
+// ============================================
+// 每型 12 题: 速测每型取前 3 题 (27 题), 标准每型取前 6 题 (54 题), 完整全部 12 题 (108 题)
+const QUESTIONS = [
+  // === Type 1 完美型 / The Reformer ===
+  { type: 1, en: "I have high standards and notice imperfections others miss.", cn: "我有很高的标准, 能注意到别人忽略的瑕疵。" },
+  { type: 1, en: "I feel an inner duty to make things right.", cn: "我有一种内在的责任感, 要让事情变得正确。" },
+  { type: 1, en: "I often criticize myself for not being good enough.", cn: "我常常自我批评, 觉得自己做得还不够好。" },
+  { type: 1, en: "I get frustrated by careless or sloppy work.", cn: "粗心或马虎的工作会让我感到挫败。" },
+  { type: 1, en: "I try to be a good role model for others.", cn: "我努力成为他人的良好榜样。" },
+  { type: 1, en: "I have a strong inner critic that's always evaluating.", cn: "我心中有一个不停评判的内在批评者。" },
+  { type: 1, en: "Fairness and justice matter deeply to me.", cn: "公平与正义对我而言至关重要。" },
+  { type: 1, en: "I like rules and procedures that maintain order.", cn: "我喜欢能够维持秩序的规则与流程。" },
+  { type: 1, en: "I struggle to relax until tasks are completed.", cn: "任务没完成前, 我很难真正放松。" },
+  { type: 1, en: "I notice the right and wrong of situations clearly.", cn: "我能清晰判断情境中的对与错。" },
+  { type: 1, en: "I tend to be punctual, organized, and methodical.", cn: "我倾向于准时、有条理、做事讲方法。" },
+  { type: 1, en: "I believe there's a 'correct' way to do most things.", cn: "我相信大多数事情都有一种'正确'的做法。" },
+
+  // === Type 2 助人型 / The Helper ===
+  { type: 2, en: "I sense what others need and respond instinctively.", cn: "我能本能地察觉他人的需要并做出回应。" },
+  { type: 2, en: "I feel best when I'm helping someone.", cn: "帮助他人时我感觉最好。" },
+  { type: 2, en: "I have trouble admitting my own needs.", cn: "我很难承认自己也有需要。" },
+  { type: 2, en: "Relationships are the most important thing in my life.", cn: "人际关系是我生命中最重要的部分。" },
+  { type: 2, en: "I can be hurt when my efforts go unappreciated.", cn: "当我的付出不被感激时, 我会感到受伤。" },
+  { type: 2, en: "I'm very tuned in to other people's emotions.", cn: "我对他人的情绪非常敏感。" },
+  { type: 2, en: "I sometimes give too much and resent it later.", cn: "我有时给予太多, 之后又感到怨怼。" },
+  { type: 2, en: "I want people to see me as warm and caring.", cn: "我希望别人觉得我是温暖且关怀他人的。" },
+  { type: 2, en: "I find it hard to say no when someone asks for help.", cn: "当有人请求帮助时, 我很难拒绝。" },
+  { type: 2, en: "I look for ways to make others feel valued.", cn: "我会想方设法让他人感受到被重视。" },
+  { type: 2, en: "I shape myself to fit what others need.", cn: "我会塑造自己以契合他人的需要。" },
+  { type: 2, en: "Being needed gives me a sense of worth.", cn: "被需要让我有价值感。" },
+
+  // === Type 3 成就型 / The Achiever ===
+  { type: 3, en: "I'm driven to succeed and achieve goals.", cn: "我有强烈的成功欲, 渴望达成目标。" },
+  { type: 3, en: "I'm efficient and good at getting things done.", cn: "我做事效率高, 擅长把事情完成。" },
+  { type: 3, en: "Image and how I appear to others matters to me.", cn: "形象与我在他人眼中的样子对我很重要。" },
+  { type: 3, en: "I adapt my persona based on the situation.", cn: "我会根据不同场合调整自己的角色形象。" },
+  { type: 3, en: "I'm competitive and want to be seen as the best.", cn: "我具有竞争力, 希望被视为最优秀的。" },
+  { type: 3, en: "Failure feels almost unbearable to me.", cn: "失败对我而言几乎难以承受。" },
+  { type: 3, en: "I focus on results and outcomes.", cn: "我关注结果与成效。" },
+  { type: 3, en: "I'm energetic and constantly in motion.", cn: "我精力充沛, 总是处于行动中。" },
+  { type: 3, en: "I sometimes lose touch with my real feelings.", cn: "我有时会与自己真实的情感失去联系。" },
+  { type: 3, en: "I work hard to project confidence and success.", cn: "我努力展现自信与成功的形象。" },
+  { type: 3, en: "I value productivity over emotional processing.", cn: "我重视生产力胜过情绪的整理。" },
+  { type: 3, en: "I want to be admired for my accomplishments.", cn: "我希望因自己的成就而被人钦佩。" },
+
+  // === Type 4 浪漫型 / The Individualist ===
+  { type: 4, en: "I feel different from other people in some essential way.", cn: "我感觉自己在某种本质上与他人不同。" },
+  { type: 4, en: "I'm drawn to beauty, art, and aesthetic experiences.", cn: "我被美、艺术与审美体验所吸引。" },
+  { type: 4, en: "My emotions run deep and intense.", cn: "我的情感深沉而强烈。" },
+  { type: 4, en: "I often feel something is missing in my life.", cn: "我常感觉自己生命中缺少了什么。" },
+  { type: 4, en: "I crave authenticity and meaning.", cn: "我渴望真实与意义。" },
+  { type: 4, en: "I sometimes romanticize what's distant or unattainable.", cn: "我有时会浪漫化那些遥远或得不到的东西。" },
+  { type: 4, en: "I want to express my unique inner world.", cn: "我希望表达自己独特的内在世界。" },
+  { type: 4, en: "Melancholy can feel oddly comforting to me.", cn: "忧郁的情绪对我反而有一种奇特的慰藉。" },
+  { type: 4, en: "I'm sensitive and easily moved by feelings.", cn: "我感受敏锐, 容易被情感触动。" },
+  { type: 4, en: "Ordinary or 'mainstream' things bore me.", cn: "普通或「主流」的事物让我感到无聊。" },
+  { type: 4, en: "I struggle with feelings of envy toward others.", cn: "我会因对他人的嫉妒感而困扰。" },
+  { type: 4, en: "I want to be seen for who I truly am.", cn: "我希望被看见真正的自己。" },
+
+  // === Type 5 思想型 / The Investigator ===
+  { type: 5, en: "I value privacy and need lots of alone time.", cn: "我重视隐私, 需要大量独处时间。" },
+  { type: 5, en: "I prefer observing to participating.", cn: "比起参与, 我更喜欢观察。" },
+  { type: 5, en: "I love deep knowledge and expertise.", cn: "我热爱深入的知识与专业领域。" },
+  { type: 5, en: "Social demands drain my energy quickly.", cn: "社交场合会很快耗尽我的能量。" },
+  { type: 5, en: "I want to understand how things work.", cn: "我渴望理解事物的运作机制。" },
+  { type: 5, en: "I detach from emotions to think clearly.", cn: "我会从情绪中抽离, 以便清晰思考。" },
+  { type: 5, en: "I guard my time and resources carefully.", cn: "我会小心地守护自己的时间与资源。" },
+  { type: 5, en: "I prefer to master a topic before sharing my view.", cn: "我倾向于在精通某个主题后才分享观点。" },
+  { type: 5, en: "I can feel overwhelmed by emotional intensity.", cn: "强烈的情绪会让我感到不堪重负。" },
+  { type: 5, en: "I'm comfortable with silence and solitude.", cn: "我能自在地享受沉默与独处。" },
+  { type: 5, en: "I observe from a distance before engaging.", cn: "我会先远距离观察, 再决定是否投入。" },
+  { type: 5, en: "Ideas excite me more than people sometimes.", cn: "有时, 思想比人更令我兴奋。" },
+
+  // === Type 6 忠诚型 / The Loyalist ===
+  { type: 6, en: "I scan for what could go wrong in situations.", cn: "我会留意各种情境中可能出错的地方。" },
+  { type: 6, en: "I'm loyal to people, groups, and causes I trust.", cn: "对我信任的人、团体与事业, 我非常忠诚。" },
+  { type: 6, en: "I value security and predictability.", cn: "我重视安全感与可预测性。" },
+  { type: 6, en: "I question authority but also seek it.", cn: "我既质疑权威, 又寻求权威。" },
+  { type: 6, en: "I prepare for worst-case scenarios.", cn: "我会为最坏的情况做准备。" },
+  { type: 6, en: "I doubt my own judgment sometimes.", cn: "我有时会怀疑自己的判断。" },
+  { type: 6, en: "I'm responsible and trustworthy.", cn: "我负责任且值得信赖。" },
+  { type: 6, en: "I want to know what to expect.", cn: "我希望知道接下来会发生什么。" },
+  { type: 6, en: "Anxiety about the future surfaces often for me.", cn: "对未来的焦虑常常浮现于我心中。" },
+  { type: 6, en: "I look for reassurance from trusted people.", cn: "我会从信任的人那里寻求安慰。" },
+  { type: 6, en: "I notice hidden dangers and warn others.", cn: "我能察觉潜在风险, 并提醒他人。" },
+  { type: 6, en: "I overthink decisions to avoid mistakes.", cn: "我会反复推敲决策, 以避免犯错。" },
+
+  // === Type 7 活跃型 / The Enthusiast ===
+  { type: 7, en: "I'm enthusiastic and easily excited by possibilities.", cn: "我热情洋溢, 容易被各种可能性激发。" },
+  { type: 7, en: "I have many ideas and projects going at once.", cn: "我同时有许多想法与项目在进行。" },
+  { type: 7, en: "I avoid pain and look for pleasant experiences.", cn: "我会避开痛苦, 寻找愉悦的体验。" },
+  { type: 7, en: "I'm afraid of being trapped or limited.", cn: "我害怕被困住或受到限制。" },
+  { type: 7, en: "I plan future adventures to keep life exciting.", cn: "我会规划未来的冒险, 让生活保持精彩。" },
+  { type: 7, en: "I have trouble sticking with one thing.", cn: "我很难坚持只做一件事。" },
+  { type: 7, en: "I'm optimistic and reframe negatives quickly.", cn: "我乐观, 能快速将负面之事重新解读。" },
+  { type: 7, en: "I keep my options open at all costs.", cn: "我不惜代价地保持所有选项开放。" },
+  { type: 7, en: "Boredom is one of my biggest fears.", cn: "无聊是我最大的恐惧之一。" },
+  { type: 7, en: "I'm curious about many topics and experiences.", cn: "我对许多话题与体验充满好奇。" },
+  { type: 7, en: "I'd rather skip difficult conversations.", cn: "我宁愿跳过那些艰难的对话。" },
+  { type: 7, en: "Variety and novelty are essential to me.", cn: "多样与新奇对我至关重要。" },
+
+  // === Type 8 领袖型 / The Challenger ===
+  { type: 8, en: "I'm direct, assertive, and tell it like it is.", cn: "我直接、坚定, 有话直说。" },
+  { type: 8, en: "I take charge naturally in groups.", cn: "在团体中, 我会自然而然地担任领导。" },
+  { type: 8, en: "I protect those who are weaker or vulnerable.", cn: "我会保护弱者与脆弱的人。" },
+  { type: 8, en: "I have a strong sense of personal power.", cn: "我有强烈的个人力量感。" },
+  { type: 8, en: "I confront issues head-on rather than avoid.", cn: "我会正面迎击问题, 而不是回避。" },
+  { type: 8, en: "I dislike feeling controlled or manipulated.", cn: "我不喜欢被控制或被操纵的感觉。" },
+  { type: 8, en: "I trust my instincts and gut reactions.", cn: "我相信自己的直觉与本能反应。" },
+  { type: 8, en: "I have a big presence and a big personality.", cn: "我的存在感与个性都很强烈。" },
+  { type: 8, en: "I hide my softer, vulnerable side.", cn: "我会隐藏自己柔软、脆弱的一面。" },
+  { type: 8, en: "Fairness for the underdog is important to me.", cn: "为弱势一方争取公正对我很重要。" },
+  { type: 8, en: "I challenge things I see as unjust.", cn: "我会挑战我认为不公正的事物。" },
+  { type: 8, en: "I respect strength and dislike weakness.", cn: "我尊重力量, 不喜欢软弱。" },
+
+  // === Type 9 和平型 / The Peacemaker ===
+  { type: 9, en: "I avoid conflict whenever possible.", cn: "只要可能, 我都会避开冲突。" },
+  { type: 9, en: "I see all sides of an argument.", cn: "我能看到争论中所有立场。" },
+  { type: 9, en: "I'm easygoing and accommodating.", cn: "我随和, 善于配合他人。" },
+  { type: 9, en: "I can lose touch with my own preferences.", cn: "我可能会与自己的偏好失去联系。" },
+  { type: 9, en: "Inner peace and harmony are essential to me.", cn: "内心的平静与和谐对我至关重要。" },
+  { type: 9, en: "I procrastinate on things that feel like pressure.", cn: "对感到压力的事情, 我会拖延。" },
+  { type: 9, en: "I merge with others' agendas to keep peace.", cn: "为了维持和平, 我会顺从他人的意图。" },
+  { type: 9, en: "I'm patient and a good listener.", cn: "我有耐心, 是一个好的倾听者。" },
+  { type: 9, en: "I numb out with routines or distractions.", cn: "我会用例行公事或分心之事来麻痹自己。" },
+  { type: 9, en: "I have trouble saying what I really want.", cn: "我很难说出自己真正想要的东西。" },
+  { type: 9, en: "I unite people and create comfortable spaces.", cn: "我能团结他人, 营造让人舒适的氛围。" },
+  { type: 9, en: "I resist being pushed or pressured.", cn: "我抗拒被推动或施压。" }
+];
+
+// 九型详细解读
+const TYPE_INFO = {
+  1: {
+    name: "完美型 · 改革者",
+    en: "The Reformer / The Perfectionist",
+    quote: "做对的事, 是我对世界的承诺。",
+    color: "#b8412c",
+    core: "核心动机是<strong>追求完美与正确</strong>。1 号人有强烈的内在标准与责任感, 渴望改善世界, 让一切回归「应有的样子」。",
+    strengths: ["原则坚定", "高度自律", "诚实正直", "理想主义", "可靠负责", "细节敏锐"],
+    shadows: ["过度批判", "压抑愤怒", "完美主义焦虑", "僵化苛刻", "易自责", "难以放松"],
+    growth: "学会区分「完美」与「完整」, 允许自己与他人有不完美的空间, 释放内在批评者。",
+    famous: "甘地、奥黛丽·赫本、希拉里·克林顿",
+    mbti: "近似 ISTJ / ENTJ — 责任与秩序导向",
+    sbti: "对应「执行者」优势 — 高自律、规范驱动",
+    wing: "1w9 沉静哲思型 · 1w2 倡导型",
+    arrow: "整合 → 7 (放松快乐) · 解离 → 4 (自伤忧郁)"
+  },
+  2: {
+    name: "助人型 · 给予者",
+    en: "The Helper / The Giver",
+    quote: "我从你的笑容里, 看见自己的存在。",
+    color: "#c97a4a",
+    core: "核心动机是<strong>被爱与被需要</strong>。2 号人通过付出建立连接, 善于察觉他人需要, 但常忽略自己的需求。",
+    strengths: ["共情敏锐", "热情温暖", "慷慨给予", "人际智慧", "支持型领袖", "善于鼓舞"],
+    shadows: ["越界帮助", "情感操纵", "讨好成瘾", "压抑需求", "怨怼隐忍", "自我牺牲"],
+    growth: "学习先满足自己, 接受「被照顾」的位置, 区分「真实关怀」与「换取爱的策略」。",
+    famous: "德蕾莎修女、戴安娜王妃、山姆·门德斯",
+    mbti: "近似 ENFJ / ESFJ — 情感外向、关系导向",
+    sbti: "对应「取悦者」「共情者」优势 — 关系建构力极强",
+    wing: "2w1 服务者 · 2w3 主持人",
+    arrow: "整合 → 4 (自我接纳) · 解离 → 8 (操控攻击)"
+  },
+  3: {
+    name: "成就型 · 执行者",
+    en: "The Achiever / The Performer",
+    quote: "我所成就的, 即是我所是。",
+    color: "#b8893a",
+    core: "核心动机是<strong>被认可与成功</strong>。3 号人是「价值由成果衡量」的化身, 擅长目标达成, 也擅长经营形象。",
+    strengths: ["目标导向", "高效执行", "适应力强", "鼓舞他人", "形象管理", "竞争力"],
+    shadows: ["形象焦虑", "工作狂", "情感疏离", "易戴面具", "成果绑架价值", "怕失败崩溃"],
+    growth: "区分「做的事」与「是的人」, 重新连接情感, 允许自己脆弱与失败。",
+    famous: "马斯克、Taylor Swift、汤姆·克鲁斯",
+    mbti: "近似 ENTJ / ESTP — 行动派、目标聚焦",
+    sbti: "对应「成就者」「驱动者」优势 — 业绩王",
+    wing: "3w2 魅力型 · 3w4 专业精英",
+    arrow: "整合 → 6 (协作可信) · 解离 → 9 (麻木隐没)"
+  },
+  4: {
+    name: "浪漫型 · 个人主义者",
+    en: "The Individualist / The Romantic",
+    quote: "我寻找的, 不是世界, 是世界中独特的那一缕。",
+    color: "#7a4a8a",
+    core: "核心动机是<strong>寻找真实自我与独特性</strong>。4 号人感受深邃, 对美与意义有近乎本能的追求。",
+    strengths: ["深度共情", "美感敏锐", "创造力强", "情感真实", "自我觉察", "象征思维"],
+    shadows: ["情绪化", "自怜自艾", "嫉妒心重", "易抑郁", "戏剧化", "回避现实"],
+    growth: "练习「平凡的快乐」, 走出情绪沉浸, 把内心世界转化为创作或行动。",
+    famous: "梵高、Lady Gaga、约翰尼·德普",
+    mbti: "近似 INFP / ISFP — 内向情感型",
+    sbti: "对应「创造者」「审美家」优势 — 高艺术敏感度",
+    wing: "4w3 贵族派 · 4w5 波西米亚",
+    arrow: "整合 → 1 (有原则的创造) · 解离 → 2 (粘附依赖)"
+  },
+  5: {
+    name: "思想型 · 观察者",
+    en: "The Investigator / The Observer",
+    quote: "理解, 是我面对世界的方式。",
+    color: "#3a4555",
+    core: "核心动机是<strong>掌握知识与保持独立</strong>。5 号人通过观察与分析建立安全感, 是天生的研究者与思想家。",
+    strengths: ["深度思考", "独立自主", "知识渊博", "客观冷静", "专注力强", "原创洞见"],
+    shadows: ["情感隔离", "社交回避", "囤积知识", "高傲冷漠", "不愿行动", "过度防御"],
+    growth: "进入身体, 进入感受, 把「懂得」转化为「参与」, 信任而非囤积。",
+    famous: "比尔·盖茨、乔布斯 (部分)、爱因斯坦",
+    mbti: "近似 INTP / INTJ — 思考主导, 高度独立",
+    sbti: "对应「分析师」「学者」优势 — 知识资本最高",
+    wing: "5w4 怪杰 · 5w6 解题者",
+    arrow: "整合 → 8 (果敢行动) · 解离 → 7 (散漫逃避)"
+  },
+  6: {
+    name: "忠诚型 · 怀疑者",
+    en: "The Loyalist / The Skeptic",
+    quote: "在动荡的世界里, 我用警觉守护所爱。",
+    color: "#5a6f5a",
+    core: "核心动机是<strong>寻求安全与确定</strong>。6 号人最擅长风险扫描与关系忠诚, 同时也最容易陷入焦虑循环。",
+    strengths: ["危机意识", "可靠忠诚", "团队精神", "幽默自嘲", "尽职尽责", "策略思维"],
+    shadows: ["过度焦虑", "犹豫不决", "权威矛盾", "猜疑心重", "悲观投射", "自我怀疑"],
+    growth: "建立「内在权威」, 信任自己的判断, 把焦虑能量转为有建设性的准备。",
+    famous: "汤姆·汉克斯、艾伦·德詹尼斯、超级英雄电影里的「普通主角」",
+    mbti: "近似 ISFJ / ESTJ — 责任感与系统遵从",
+    sbti: "对应「守护者」「协调者」优势 — 团队中流砥柱",
+    wing: "6w5 战略型 · 6w7 伙伴型",
+    arrow: "整合 → 9 (放松信任) · 解离 → 3 (装强硬)"
+  },
+  7: {
+    name: "活跃型 · 享乐家",
+    en: "The Enthusiast / The Adventurer",
+    quote: "世界是一场盛宴, 我不愿错过任何一道菜。",
+    color: "#d4a04c",
+    core: "核心动机是<strong>避免痛苦, 追求愉悦与自由</strong>。7 号人是天生的「可能性收集家」, 头脑灵活、热情洋溢。",
+    strengths: ["乐观进取", "创意发散", "适应性强", "感染力高", "多才多艺", "未来视野"],
+    shadows: ["三分钟热度", "回避痛苦", "冲动消费", "承诺恐惧", "过度刺激", "肤浅化"],
+    growth: "让自己「留下来」, 在一件事/一个关系中练习深度, 与不舒适共处。",
+    famous: "Robin Williams、Jim Carrey、Elon Musk (部分)",
+    mbti: "近似 ENFP / ENTP — 直觉外向、可能性探索",
+    sbti: "对应「创意家」「传播者」优势 — 点子炮制机",
+    wing: "7w6 娱乐家 · 7w8 现实主义",
+    arrow: "整合 → 5 (聚焦深耕) · 解离 → 1 (挑剔暴躁)"
+  },
+  8: {
+    name: "领袖型 · 挑战者",
+    en: "The Challenger / The Protector",
+    quote: "我以全部的力量, 站在我所信的这一边。",
+    color: "#7a2418",
+    core: "核心动机是<strong>掌控自我命运, 不被任何人控制</strong>。8 号人能量强大、保护弱者、敢于冲锋。",
+    strengths: ["果敢决断", "保护他人", "领导力强", "正义感", "诚实直接", "意志坚定"],
+    shadows: ["控制欲强", "脾气暴躁", "对抗成性", "拒绝示弱", "压迫他人", "情感粗糙"],
+    growth: "拥抱「被需要」的脆弱面, 学会信任他人的力量, 用力量去成就而非碾压。",
+    famous: "马丁·路德·金、毛泽东、Beyoncé",
+    mbti: "近似 ENTJ / ESTJ — 强势主导型",
+    sbti: "对应「指挥官」「开拓者」优势 — 突破壁垒的猛将",
+    wing: "8w7 独立派 · 8w9 大熊型",
+    arrow: "整合 → 2 (柔软关怀) · 解离 → 5 (孤狼撤退)"
+  },
+  9: {
+    name: "和平型 · 调停者",
+    en: "The Peacemaker / The Mediator",
+    quote: "众生纷扰, 我心如水。",
+    color: "#6b8e6b",
+    core: "核心动机是<strong>维持内外的平静与和谐</strong>。9 号人是九型中最「包容」的存在, 能整合分歧, 但常忽略自己。",
+    strengths: ["调和能力", "包容稳定", "倾听共情", "全局视角", "不评判", "陪伴感强"],
+    shadows: ["拖延逃避", "意志薄弱", "失去主见", "麻木隐没", "被动攻击", "决策困难"],
+    growth: "找回「我想要」, 主动出击, 把平和升级为有方向的安住。",
+    famous: "巴拉克·奥巴马、丹麦国民、动画片里的「暖男」",
+    mbti: "近似 ISFP / INFP — 平和包容、低自我主张",
+    sbti: "对应「和谐者」「统合者」优势 — 团队润滑剂",
+    wing: "9w8 仲裁者 · 9w1 梦想家",
+    arrow: "整合 → 3 (清晰行动) · 解离 → 6 (焦虑分裂)"
+  }
+};
+
+// === 状态 ===
+let state = {
+  mode: 'standard',
+  questions: [],
+  answers: {},
+  currentIdx: 0,
+  userName: ''
+};
+
+const ADMIN_PWD = 'liudasheng1996';
+const STORAGE_KEY = 'enneagram_records_v1';
+
+// === 选择题量 ===
+function selectMode(mode) {
+  state.mode = mode;
+  document.querySelectorAll('.config-card').forEach(c => {
+    c.classList.toggle('selected', c.dataset.mode === mode);
+  });
+}
+
+// === 抽题 ===
+function buildQuestionSet(mode) {
+  const perType = mode === 'quick' ? 3 : (mode === 'standard' ? 6 : 12);
+  const set = [];
+  for (let t = 1; t <= 9; t++) {
+    const typeQs = QUESTIONS.filter(q => q.type === t).slice(0, perType);
+    set.push(...typeQs);
+  }
+  // 打乱顺序
+  for (let i = set.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [set[i], set[j]] = [set[j], set[i]];
+  }
+  return set;
+}
+
+// === 开始测试 ===
+function startTest() {
+  const nameEl = document.getElementById('user-name');
+  const name = nameEl.value.trim();
+  if (!name) {
+    nameEl.focus();
+    nameEl.style.borderBottomColor = 'var(--accent)';
+    nameEl.placeholder = '请先输入姓名…';
+    setTimeout(() => { nameEl.style.borderBottomColor = ''; }, 1200);
+    return;
+  }
+  state.userName = name;
+  state.questions = buildQuestionSet(state.mode);
+  state.answers = {};
+  state.currentIdx = 0;
+  showView('test-view');
+  renderQuestion();
+}
+
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function renderQuestion() {
+  const q = state.questions[state.currentIdx];
+  const total = state.questions.length;
+  document.getElementById('progress-text').textContent = `QUESTION ${String(state.currentIdx + 1).padStart(2, '0')} / ${total}`;
+  const pct = Math.round(((state.currentIdx + 1) / total) * 100);
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('q-number').textContent = `N° ${String(state.currentIdx + 1).padStart(3, '0')}`;
+  document.getElementById('q-text').textContent = q.en;
+  document.getElementById('q-text-cn').textContent = q.cn;
+
+  const card = document.getElementById('question-card');
+  card.classList.remove('fade-up');
+  void card.offsetWidth;
+  card.classList.add('fade-up');
+
+  document.querySelectorAll('.scale-opt').forEach((el, i) => {
+    el.classList.toggle('selected', state.answers[state.currentIdx] === (i + 1));
+  });
+
+  document.getElementById('prev-btn').disabled = state.currentIdx === 0;
+  const isLast = state.currentIdx === total - 1;
+  document.getElementById('next-btn').textContent = isLast ? '查看结果 →' : '下一题 →';
+}
+
+function selectScale(val) {
+  state.answers[state.currentIdx] = val;
+  document.querySelectorAll('.scale-opt').forEach((el, i) => {
+    el.classList.toggle('selected', i + 1 === val);
+  });
+  // 自动跳到下一题（最后一题除外）
+  if (state.currentIdx < state.questions.length - 1) {
+    setTimeout(() => nextQuestion(), 280);
+  }
+}
+
+function prevQuestion() {
+  if (state.currentIdx > 0) {
+    state.currentIdx--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (state.answers[state.currentIdx] === undefined) {
+    // 提示选择
+    const opts = document.getElementById('scale-options');
+    opts.style.animation = 'shake 0.4s';
+    setTimeout(() => opts.style.animation = '', 400);
+    return;
+  }
+  if (state.currentIdx < state.questions.length - 1) {
+    state.currentIdx++;
+    renderQuestion();
+  } else {
+    finishTest();
+  }
+}
+
+// === 计算结果 ===
+function computeScores() {
+  const scores = {1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0};
+  const counts = {1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0};
+  state.questions.forEach((q, i) => {
+    const ans = state.answers[i] || 3;
+    scores[q.type] += ans;
+    counts[q.type]++;
+  });
+  // 标准化为百分比
+  const normalized = {};
+  for (let t = 1; t <= 9; t++) {
+    normalized[t] = counts[t] > 0 ? Math.round((scores[t] / (counts[t] * 5)) * 100) : 0;
+  }
+  return normalized;
+}
+
+function finishTest() {
+  const scores = computeScores();
+  const sorted = Object.entries(scores).sort((a,b) => b[1] - a[1]);
+  const topType = parseInt(sorted[0][0]);
+  const secondType = parseInt(sorted[1][0]);
+  // 翼型: 主型相邻的 1/2/8/9 等
+  const wingCandidates = topType === 1 ? [9, 2] :
+                          topType === 9 ? [8, 1] :
+                          [topType - 1, topType + 1];
+  const wing = scores[wingCandidates[0]] >= scores[wingCandidates[1]] ? wingCandidates[0] : wingCandidates[1];
+
+  const record = {
+    id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2,8),
+    name: state.userName,
+    mode: state.mode,
+    questionCount: state.questions.length,
+    timestamp: new Date().toISOString(),
+    topType,
+    secondType,
+    wing,
+    scores,
+    answers: state.answers,
+    questionTypes: state.questions.map(q => q.type)
+  };
+  saveRecord(record);
+  renderResult(record);
+  showView('result-view');
+}
+
+function saveRecord(record) {
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { arr = []; }
+  arr.push(record);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+}
+
+function renderResult(rec) {
+  const t = TYPE_INFO[rec.topType];
+  const sortedScores = Object.entries(rec.scores).sort((a,b) => b[1] - a[1]);
+  const wing = rec.wing;
+
+  const html = `
+    <div class="result-hero fade-up">
+      <div class="result-meta">CARTOGRAPHY OF THE INNER SELF · ${new Date(rec.timestamp).toLocaleDateString('zh-CN')}</div>
+      <div class="result-type-num">${rec.topType}</div>
+      <div class="result-type-name">${t.name}</div>
+      <div class="result-type-en">${t.en}</div>
+      <div class="result-quote">${t.quote}</div>
+      <div style="margin-top: 24px;">
+        <span class="cross-tag">主型 ${rec.topType}</span>
+        <span class="cross-tag alt">侧翼 ${rec.topType}w${wing}</span>
+        <span class="cross-tag alt2">第二倾向 ${rec.secondType}</span>
+      </div>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-main">
+        <h3>核心动机 · Core Motivation</h3>
+        <p class="lead">${t.core}</p>
+
+        <h3>光明面 · Strengths</h3>
+        <div class="trait-list">
+          ${t.strengths.map(s => `<div class="trait">✦ ${s}</div>`).join('')}
+        </div>
+
+        <h3>阴影面 · Shadows</h3>
+        <div class="trait-list">
+          ${t.shadows.map(s => `<div class="trait shadow">⌖ ${s}</div>`).join('')}
+        </div>
+
+        <h3>成长方向 · Path of Integration</h3>
+        <p>${t.growth}</p>
+
+        <h3>人格谱系对照 · Cross-Reference</h3>
+        <p style="font-family: var(--hanzi); font-size: 16px; line-height: 1.9;">
+          <strong style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; color: var(--accent);">↳ 与 MBTI 关系 ·</strong> ${t.mbti}<br>
+          <strong style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; color: var(--accent);">↳ 与 SBTI 关系 ·</strong> ${t.sbti}<br>
+          <strong style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; color: var(--accent);">↳ 翼型变体 ·</strong> ${t.wing}<br>
+          <strong style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; color: var(--accent);">↳ 整合/解离 ·</strong> ${t.arrow}
+        </p>
+
+        <h3>知名人物参照 · Famous ${rec.topType}s</h3>
+        <p style="font-style: italic; color: var(--slate);">${t.famous}</p>
+
+        <h3>三套测评的协奏 · The Trio</h3>
+        <p>九型告诉你<strong>"为何如此"</strong>—— 是动机和恐惧的根源 ; MBTI 告诉你<strong>"如何思考"</strong>—— 是信息处理的偏好 ; SBTI 则告诉你<strong>"擅长什么"</strong>—— 是天赋的具象呈现。三者并不相互替代, 而是层层叠加, 像三张透明的人格地图, 叠在一起才是完整的你。</p>
+        <p style="margin-top: 12px; padding: 18px; background: rgba(184,137,58,0.08); border-left: 3px solid var(--gold); font-style: italic;">作为<strong>九型 ${rec.topType} 号</strong>, 你的人格底色是 <strong>"${t.name.split(' · ')[0]}"</strong>。在 MBTI 维度上, 你可能呈现为 <strong>${t.mbti.split(' — ')[0]}</strong> 风格 ; 在 SBTI 维度上, 你的天赋更接近 <strong>${t.sbti.split(' — ')[0]}</strong>。</p>
+      </div>
+
+      <aside class="result-aside">
+        <div class="aside-card">
+          <h4>★ 九维得分 · Score Map</h4>
+          ${sortedScores.map(([type, score], idx) => `
+            <div class="score-row ${idx === 0 ? 'top' : ''}">
+              <div class="stype">型 ${type}</div>
+              <div class="sbar"><div class="sfill" style="width:${score}%"></div></div>
+              <div class="sval">${score}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="aside-card">
+          <h4>★ 测试信息 · Session</h4>
+          <div style="font-family: var(--mono); font-size: 12px; line-height: 2;">
+            <div>署名 / ${rec.name}</div>
+            <div>题量 / ${rec.questionCount}</div>
+            <div>耗时 / ${rec.mode === 'quick' ? '速测版' : (rec.mode === 'standard' ? '标准版' : '完整版')}</div>
+            <div>日期 / ${new Date(rec.timestamp).toLocaleString('zh-CN')}</div>
+          </div>
+        </div>
+
+        <div class="aside-card" style="background: rgba(26,26,26,0.04);">
+          <h4>★ 速读卡 · Quick Card</h4>
+          <p style="font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.6; color: var(--slate);">
+            "${t.quote}"
+          </p>
+          <p style="margin-top: 12px; font-size: 13px; color: var(--muted); font-family: var(--hanzi);">
+            ${t.name} 的人, 用<strong style="color: var(--accent);">${t.strengths[0]}</strong>对抗世界, 用<strong style="color: var(--accent);">${t.shadows[0]}</strong>困住自己。
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="result-actions">
+      <button class="ctrl-btn" onclick="goHome()">← 返回首页</button>
+      <button class="ctrl-btn primary" onclick="restartTest()">再测一次 ↻</button>
+      <button class="ctrl-btn" onclick="window.print()">⎙ 打印结果</button>
+    </div>
+  `;
+  document.getElementById('result-screen').innerHTML = html;
+}
+
+function goHome() {
+  showView('home-view');
+}
+
+function restartTest() {
+  state.answers = {};
+  state.currentIdx = 0;
+  document.getElementById('user-name').value = '';
+  showView('home-view');
+}
+
+// === 管理员 ===
+function openAdmin() {
+  document.getElementById('admin-modal').classList.add('active');
+  document.getElementById('admin-pwd').value = '';
+  document.getElementById('admin-error').classList.remove('show');
+  document.getElementById('admin-login').classList.add('active');
+  document.getElementById('admin-panel').classList.remove('active');
+  setTimeout(() => document.getElementById('admin-pwd').focus(), 100);
+}
+
+function closeAdmin() {
+  document.getElementById('admin-modal').classList.remove('active');
+}
+
+function loginAdmin() {
+  const pwd = document.getElementById('admin-pwd').value;
+  if (pwd === ADMIN_PWD) {
+    document.getElementById('admin-login').classList.remove('active');
+    document.getElementById('admin-panel').classList.add('active');
+    renderAdminPanel();
+  } else {
+    document.getElementById('admin-error').classList.add('show');
+    document.getElementById('admin-pwd').value = '';
+    document.getElementById('admin-pwd').focus();
+  }
+}
+
+function logoutAdmin() {
+  document.getElementById('admin-login').classList.add('active');
+  document.getElementById('admin-panel').classList.remove('active');
+  document.getElementById('admin-pwd').value = '';
+}
+
+function getRecords() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { return []; }
+}
+
+function renderAdminPanel() {
+  const records = getRecords();
+  // 统计
+  const totalRecs = records.length;
+  const typeCounts = {};
+  records.forEach(r => { typeCounts[r.topType] = (typeCounts[r.topType] || 0) + 1; });
+  const topType = Object.entries(typeCounts).sort((a,b) => b[1] - a[1])[0];
+  const today = new Date().toDateString();
+  const todayCount = records.filter(r => new Date(r.timestamp).toDateString() === today).length;
+
+  document.getElementById('admin-stats').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-num">${totalRecs}</div>
+      <div class="stat-label">总记录数 Total</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">${todayCount}</div>
+      <div class="stat-label">今日测试 Today</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">${topType ? topType[0] : '—'}</div>
+      <div class="stat-label">最热型号 Top Type</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">${new Set(records.map(r => r.name)).size}</div>
+      <div class="stat-label">独立用户 Users</div>
+    </div>
+  `;
+
+  if (records.length === 0) {
+    document.getElementById('records-container').innerHTML = `
+      <div class="empty-state">— 暂无测试记录 —<br>No records yet.</div>
+    `;
+    return;
+  }
+
+  const sorted = [...records].sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp));
+  document.getElementById('records-container').innerHTML = `
+    <table class="records-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>署名 Name</th>
+          <th>主型 Type</th>
+          <th>翼型 Wing</th>
+          <th>题量 Q</th>
+          <th>时间 Time</th>
+          <th>操作 Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${sorted.map((r, i) => `
+          <tr onclick="showDetail('${r.id}')">
+            <td>${i + 1}</td>
+            <td><strong>${escapeHtml(r.name)}</strong></td>
+            <td style="color: var(--accent); font-weight: 600;">型 ${r.topType} · ${TYPE_INFO[r.topType].name.split(' · ')[0]}</td>
+            <td>${r.topType}w${r.wing}</td>
+            <td>${r.questionCount}</td>
+            <td>${new Date(r.timestamp).toLocaleString('zh-CN')}</td>
+            <td><span style="color: var(--accent); text-decoration: underline;">查看 ›</span></td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function showDetail(id) {
+  const records = getRecords();
+  const r = records.find(x => x.id === id);
+  if (!r) return;
+  const t = TYPE_INFO[r.topType];
+  const sortedScores = Object.entries(r.scores).sort((a,b) => b[1] - a[1]);
+  document.getElementById('detail-content').innerHTML = `
+    <div class="detail-row"><strong>署名</strong><span>${escapeHtml(r.name)}</span></div>
+    <div class="detail-row"><strong>记录 ID</strong><span style="font-family:var(--mono);font-size:11px;">${r.id}</span></div>
+    <div class="detail-row"><strong>测试时间</strong><span>${new Date(r.timestamp).toLocaleString('zh-CN')}</span></div>
+    <div class="detail-row"><strong>题量</strong><span>${r.questionCount} 题 (${r.mode})</span></div>
+    <div class="detail-row"><strong>主型</strong><span style="color:var(--accent);font-weight:600;">${r.topType} 号 · ${t.name}</span></div>
+    <div class="detail-row"><strong>翼型</strong><span>${r.topType}w${r.wing}</span></div>
+    <div class="detail-row"><strong>第二倾向</strong><span>${r.secondType} 号 · ${TYPE_INFO[r.secondType].name.split(' · ')[0]}</span></div>
+    <div class="detail-row"><strong>九维得分</strong><div>
+      ${sortedScores.map(([t, s]) => `<div style="display:flex;gap:8px;margin:4px 0;font-family:var(--mono);font-size:12px;"><span style="width:30px;">型 ${t}</span><span style="flex:1;height:4px;background:var(--line);position:relative;"><span style="position:absolute;height:100%;background:var(--accent);width:${s}%;"></span></span><span style="width:30px;text-align:right;">${s}</span></div>`).join('')}
+    </div></div>
+    <div class="detail-row"><strong>原始作答</strong><span style="font-family:var(--mono);font-size:11px;color:var(--muted);">共 ${Object.keys(r.answers).length} 项, 详见 JSON 导出</span></div>
+  `;
+  document.getElementById('detail-modal').classList.add('active');
+}
+
+function closeDetail() {
+  document.getElementById('detail-modal').classList.remove('active');
+}
+
+function exportCSV() {
+  const records = getRecords();
+  if (records.length === 0) { alert('暂无记录可导出'); return; }
+  const headers = ['ID','姓名','测试时间','题量模式','题数','主型','翼型','第二倾向',
+    '型1得分','型2得分','型3得分','型4得分','型5得分','型6得分','型7得分','型8得分','型9得分'];
+  const rows = records.map(r => [
+    r.id, r.name, new Date(r.timestamp).toLocaleString('zh-CN'), r.mode, r.questionCount,
+    r.topType, r.topType + 'w' + r.wing, r.secondType,
+    r.scores[1], r.scores[2], r.scores[3], r.scores[4], r.scores[5],
+    r.scores[6], r.scores[7], r.scores[8], r.scores[9]
+  ]);
+  const csv = '\uFEFF' + [headers, ...rows].map(row =>
+    row.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')
+  ).join('\n');
+  downloadFile(csv, `enneagram_records_${Date.now()}.csv`, 'text/csv;charset=utf-8;');
+}
+
+function exportJSON() {
+  const records = getRecords();
+  if (records.length === 0) { alert('暂无记录可导出'); return; }
+  const payload = {
+    export_time: new Date().toISOString(),
+    total_records: records.length,
+    records
+  };
+  downloadFile(JSON.stringify(payload, null, 2), `enneagram_records_${Date.now()}.json`, 'application/json');
+}
+
+function downloadFile(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function clearRecords() {
+  if (!confirm('⚠ 确定要清空所有测试记录吗?\n此操作不可撤销。')) return;
+  if (!confirm('再次确认: 删除全部 ' + getRecords().length + ' 条记录?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  renderAdminPanel();
+}
+
+// 键盘支持
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('test-view').classList.contains('active')) {
+    if (e.key >= '1' && e.key <= '5') selectScale(parseInt(e.key));
+    if (e.key === 'ArrowLeft') prevQuestion();
+    if (e.key === 'ArrowRight') nextQuestion();
+  }
+  if (document.getElementById('admin-modal').classList.contains('active')) {
+    if (e.key === 'Enter' && document.getElementById('admin-login').classList.contains('active')) loginAdmin();
+    if (e.key === 'Escape') closeAdmin();
+  }
+  if (document.getElementById('detail-modal').classList.contains('active')) {
+    if (e.key === 'Escape') closeDetail();
+  }
+});
+
+// 摇晃动画
+const shakeStyle = document.createElement('style');
+shakeStyle.textContent = `@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }`;
+document.head.appendChild(shakeStyle);
+</script>
+
+</body>
+</html>
